@@ -72,5 +72,3 @@ module.exports = { bedrockVersion, netherRequire, installNetworkSettingsCompat }
 const { start_game } = portalRequire('./common/start_game');
 start_game.block_pallette_checksum = [0, 0];
 start_game.engine = bedrockVersion;
-// ProtoDef writes the high word of the signed 64-bit seed as an int32.
-start_game.seed[0] |= 0;

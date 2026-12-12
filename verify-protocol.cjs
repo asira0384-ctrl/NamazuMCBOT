@@ -33,6 +33,15 @@ if (process.argv.includes('--server')) {
   const { server } = portal;
   assert.equal(server.options.protocolVersion, 2259);
   assert.equal(server.options.version, bedrockVersion);
+
+  // Xbox clients read the session metadata before opening a game connection.
+  portal.host.profile = { xuid: '123456789' };
+  portal.host.connectionId = 'test-connection';
+  portal.session.pmsgId = 'test-payload';
+  const advertised = portal.createSessionBody().properties.custom;
+  assert.equal(advertised.version, bedrockVersion);
+  assert.equal(advertised.protocol, server.options.protocolVersion);
+  console.log('PASS: Xbox session advertises Bedrock 1.26.70 / protocol 2259');
   installNetworkSettingsCompat(server);
 
   const sent = [];
