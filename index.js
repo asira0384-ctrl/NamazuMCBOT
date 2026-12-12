@@ -1,5 +1,5 @@
 'use strict';
-require('./protocol-compat');
+const { bedrockVersion, installNetworkSettingsCompat } = require('./protocol-compat');
 const fs = require('node:fs');
 const path = require('node:path');
 const { BedrockPortal, Joinability } = require('bedrock-portal');
@@ -22,8 +22,9 @@ const portal = new BedrockPortal({
     },
   },
   world: { name: process.env.WORLD_NAME || config.worldName, hostName: 'NamazuSMP',
-    version: '1.26.60' },
+    version: bedrockVersion },
 });
+installNetworkSettingsCompat(portal.server);
 const { createInvites } = require('./invites');
 const invites = createInvites(portal);
 const { createWorldHealth } = require('./world-health');
